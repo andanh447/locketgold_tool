@@ -57,9 +57,9 @@ if (ua.includes("Locket")) {
             title: "Lên Locket Gold rồi đó 😎",
             feature_set: [
                 {
-                    title: "Nhớ follow kênh tiktok @duyvinh.09 ✨",
+                    title: "Nhớ follow kênh tiktok @tz4427✨",
                     body: "Một follow của bạn, một niềm vui của mình 💛",
-                    imageURL: "https://locket.dinhduyvinh.tech/images/feature_discovery.avif"
+                    imageURL: "https://i.ibb.co/Vc98ms12/2a-Obo-R6m581-AU5h4g-IHMLo8f-Edi-Q4j-Uq-EIXedb-Jg.png"
                 }
             ],
             primary_button_title: "Xong rồi nhé!",
@@ -343,15 +343,15 @@ if (ua.includes("Locket")) {
             telephoto: true,
             srgb: true,
             lanczos: true,
-            quality_mbps: 0.6,
+            quality_mbps: 0.7,
         }),
         camera_roll: JSON.stringify({
-            gold_max_duration: 30.0,
-            video_max_duration: 30.0,
-            max_duration: 30.0,
-            trim_max_duration: 30.0,
-            camera_roll_max_duration: 30.0,
-            quality_mbps: 0.6,
+            gold_max_duration: 45.0,
+            video_max_duration: 45.0,
+            max_duration: 45.0,
+            trim_max_duration: 45.0,
+            camera_roll_max_duration: 45.0,
+            quality_mbps: 0.7,
             flash_button: true
         }),
         live_photos: JSON.stringify({
@@ -468,9 +468,9 @@ if (ua.includes("Locket")) {
         audio_session_deactivation_enabled: "true",
         zoom_enabled: "true",
         upload_main: "false",
-        upload_main_image_quality: "0.6",
+        upload_main_image_quality: "1.0",
         upload_main_image_size: "1440",
-        upload_thumbnail_image_quality: "0.8",
+        upload_thumbnail_image_quality: "1.0",
         upload_thumbnail_image_size: "1020"
     });
 
@@ -614,7 +614,7 @@ if (ua.includes("Locket")) {
         widget_frame_event: JSON.stringify({
             uid: "blank",
             // url: "https://i.ibb.co/vC8b93Ld/ig.png",
-            url: "https://i.ibb.co/1Yt1Dzzy/Shin-chan-1.png",
+            url: "https://i.ibb.co/7d7r22Yw/2a-Obo-RA5-NBRA63k-AZT8x-Nt5pvgjsd-Lxuw-Ga-OQCq8.png",
             // url: "https://i.ibb.co/RTm5P1n9/kitty-1.png",
             use_local_time_zone: true,
             placement: "below",
