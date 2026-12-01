@@ -15,7 +15,7 @@ if (!obj || typeof obj !== "object") {
   obj = {};
 }
 obj.Attention = "Chúc mừng bạn! Vui lòng không bán hoặc chia sẻ cho người khác!";
-var andanh447 = {
+var minhhiep08 = {
       auto_resume_date: null,
       display_name: "locket_1600_1y",
       is_sandbox: true,
@@ -31,14 +31,14 @@ var andanh447 = {
       grace_period_expires_date: null,
       refunded_at: null,
       unsubscribe_detected_at: null,
-      original_purchase_date: "2007-04-04T10:10:15Z",
-      purchase_date: "2007-04-04T10:10:14Z",
+      original_purchase_date: "8386-04-04T10:10:15Z",
+      purchase_date: "8386-04-04T10:10:14Z",
       store: "app_store",
       store_transaction_id: "2000001108724193",
   },
   locketGold = {
       grace_period_expires_date: null,
-      purchase_date: "2007-04-04T10:10:14Z",
+      purchase_date: "8386-04-04T10:10:14Z",
       product_identifier: "locket_1600_1y",
       expires_date: "9999-01-09T10:10:14Z"
   };
