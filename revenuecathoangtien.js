@@ -1,5 +1,5 @@
 /***********************************************
-> Locket RevenueCat Subscriptions by hoangtien
+> Locket RevenueCat Subscriptions by nguyencongan
 ***********************************************/
 
 // ========= ID ========= //
@@ -8,8 +8,8 @@ const mapping = {
   'Locket': ['Gold']
 };
 
-// ========= NGÀY KÍCH HOẠT GOLD (29/11/2006) ========= //
-var MY_PURCHASE_DATE = "2026-10-25T10:10:14Z"; // Ngày bắt đầu có Gold
+// ========= NGÀY KÍCH HOẠT GOLD (25/05/8888) ========= //
+var MY_PURCHASE_DATE = "8888-05-25T10:10:14Z"; // Ngày bắt đầu có Gold
 var MY_EXPIRES_DATE  = "9999-05-25T10:10:14Z"; // Ngày hết hạn Gold
 
 // ========= Xử lý dữ liệu ========= //
@@ -19,7 +19,7 @@ var ua = $request.headers["User-Agent"] || $request.headers["user-agent"],
 if (obj && obj.subscriber) {
     obj.Attention = "Chúc mừng bạn! Vui lòng không bán hoặc chia sẻ cho người khác!";
     
-    var nguyenhailong = {
+    var nguyencongan = {
         auto_resume_date: null,
         display_name: "locket_1600_1y",
         is_sandbox: true,
@@ -50,9 +50,9 @@ if (obj && obj.subscriber) {
     const match = Object.keys(mapping).find(e => ua.includes(e));
     if (match) {
         let [e, s] = mapping[match];
-        s ? (locketGold.product_identifier = s, obj.subscriber.subscriptions[s] = nguyenhailong) : obj.subscriber.subscriptions["locket_1600_1y"] = nguyenhailong, obj.subscriber.entitlements[e] = locketGold;
+        s ? (locketGold.product_identifier = s, obj.subscriber.subscriptions[s] = nguyencongan) : obj.subscriber.subscriptions["locket_1600_1y"] = nguyencongan, obj.subscriber.entitlements[e] = locketGold;
     } else {
-        obj.subscriber.subscriptions["locket_1600_1y"] = nguyenhailong;
+        obj.subscriber.subscriptions["locket_1600_1y"] = nguyencongan;
         obj.subscriber.entitlements.pro = locketGold;
     }
 }
