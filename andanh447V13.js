@@ -323,7 +323,7 @@ if (ua.includes("Locket")) {
         { id: "group_camera_filters", title: { en: "Camera Filter 🎞️" }, filter_ids: ["photo_effect_co_dien", "photo_effect_dem_xanh", "photo_effect_film", "photo_effect_matte", "photo_effect_nhat", "photo_effect_pastel", "photo_effect_teal_va_cam", "photo_effect_trang_den", "photo_effect_tuong_phan", "photo_effect_am_ap", "photo_effect_mat_lanh", "photo_effect_am_mat_ong", "photo_effect_blue_hour", "photo_effect_film_nau", "photo_effect_hong_milk", "photo_effect_lo_sang_film", "photo_effect_matcha", "photo_effect_tim_y2k", "photo_effect_xanh_film"] },
         { id: "group_single_frame", title: { en: "Khung Viền Hot Trend 🖼️" }, filter_ids: ["pb_khung1_locket_camera", "pb_khung1_spotifyPC", "pb_khung1_spotify_hong", "pb_khung1_camfuji", "pb_khung1_menu_ios", "pb_khung1_iphone", "pb_khung1_tivi", "pb_khung1_the_gioi_cua_2_ta", "pb_khung1_Camera_iPhone", "pb_khung1_khong_buong", "pb_khung1_selflove", "pb_khung1_thu_tinh", "pb_khung1_ptb", "pb_khung1_oi_tinh_yeu", "pb_khung1_card", "pb_khung1_love_e_nhiu", "pb_khung1_ki_niem_tuoi_dep", "pb_khung1_ins", "pb_khung1_hoi_chieu_troi_mua", "pb_khung1_dia", "pb_khung1_chuong_cuoi", "pb_khung1_maytinh", "pb_khung1_mat_tin_hieu"] },
         { id: "group_trend", title: { en: "Trend Hot 🔥" }, filter_ids: ["weekday_depth", "pb_khung1_chua_som", "trend_bang_tin_khan", "trend_ve_giu_xe", "trend_vo_hoc_sinh", "trend_giao_vien_cham_bai", "trend_nhiem_vu_hom_nay_la", "trend_hoa_don_di_choi", "trend_binh_luan_duoc_ghim", "trend_camera_an_ninh", "trend_thong_bao_ngan_hang", "trend_chat_nhom_leak"] },
-        { id: "group_goofy", title: { en: "Rạp Xiếc Trung Ương 🤪" }, filter_ids: ["pb_khung3_fruit", "pb_khung1_mona_lisa", "pb_khung2_monkey", "pb_khung1_ronaldo_cup", "pb_khung1_messi", "pb_khung2_cuoi_vespa", "pb_khung1_the_hinh", "pb_khung1_anh_tho", "pb_khung1_matmoc"] },
+        { id: "group_goofy", title: { en: "Rạp Xiếc Trung Ương 🤪" }, filter_ids: ["pb_khung3_fruit", "pb_khung1_mona_lisa", "pb_khung2_monkey", "pb_khung1_messi", "pb_khung1_ronaldo_cup", "pb_khung2_cuoi_vespa", "pb_khung1_anh_tho", "pb_khung1_the_hinh", "pb_khung1_matmoc"] },
         { id: "group_frames", title: { en: "Khung Xinh Hết Cứu 🎀" }, filter_ids: ["pb_khung1_cute", "pb_khung1_luffy", "pb_khung1_frame_classic_pb", "pb_khung1_hello_kitty_pastel_ngot_ngao", "pb_khung1_hello_kitty_hong_pastel", "pb_khung1_pastel_vien_ren", "pb_khung1_hoa_pastel_vien_xanh_xinh", "pb_khung1_spiderred", "pb_khung1_khong_gian_xanh_pastel", "pb_khung1_ngoi_sao_hong_pastel", "pb_khung1_pastel_so_hai_cau", "pb_khung1_shin_chan", "pb_khung1_anh_hellokitty_v_sao", "pb_khung1_xanh_tay_sao_vang", "pb_khung1_sinh_nhat_hello_kitty", "pb_khung1_y2k_silver_holo", "pb_khung1_denim_ripped", "pb_khung1_film_nostalgia", "pb_khung1_photobooth_cute"] },
         { id: "group_hot_ai_3d", title: { en: "AI 3D Hot 🔥" }, filter_ids: ["ai_fireworks", "ai_harry_potter", "ai_minecraft", "ai_fire_flame", "ai_giant_spider", "ai_ocean_underwater", "ai_ufo_alien", "ai_sweet_hearts", "ai_volcano_lava", "ai_rain_storm", "ai_fortnite_llama", "ai_watercolor_art", "ai_golden_hour"] },
         { id: "group_mischief", title: { en: "Hài hước" }, filter_ids: ["okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows", "ai_spooky_ghost", "ai_cute_zombie"] },
@@ -767,6 +767,7 @@ if (ua.includes("Locket")) {
                 items: [
                     { overlay_id: "caption:hoangtien07", source: "remote", caption: { background: { colors: ["#B8E7FF", "#A8F5D0", "#DCCBFF"] }, icon: { data: "tortoise.fill", type: "sf_symbol", color: "#183153" }, max_lines: 1, text: "hoangtien07", text_color: "#183153", type: "static_content" } },
                     { overlay_id: "caption:andanh447", source: "remote", caption: { background: { colors: ["#B8E7FF", "#A8F5D0", "#DCCBFF"] }, icon: { data: "tortoise.fill", type: "sf_symbol", color: "#183153" }, max_lines: 1, text: "mọi thứ được làm bởi andanh447", text_color: "#183153", type: "static_content" } },
+                    // { overlay_id: "caption:vu", source: "remote", caption: { background: { colors: ["#FFB6C1", "#FF69B4", "#FFC0CB"] }, icon: { data: "crown.fill", type: "sf_symbol", color: "#183153" }, max_lines: 1, text: "Vũ Bá Khí", text_color: "#183153", type: "static_content" } },
                     { overlay_id: "caption:cu", source: "remote", caption: { background: { colors: ["#FFD6A5", "#FFF1A8", "#FFC4D6"] }, max_lines: 1, text: "Cu 🐎", text_color: "#633B24", type: "static_content" } },
                     { overlay_id: "caption:tuat", source: "remote", caption: { background: { colors: ["#2C1A0E", "#5D4037", "#D7A86E"] }, icon: { data: "🐕", type: "emoji" }, max_lines: 1, text: "Tuất", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:snake_vibes", source: "remote", caption: { background: { colors: ["#2E7D32", "#66BB6A"] }, icon: { data: "🐍", type: "emoji" }, max_lines: 1, text: "Snake Vibes", localized_text: { en: "Snake Vibes", vn: "Chất rắn" }, text_color: "#FFFFFFE6", type: "static_content" } },
@@ -1050,44 +1051,44 @@ if (ua.includes("Locket")) {
                     { overlay_id: "caption:lanh_thay_me", source: "remote", caption: { background: { colors: ["#BEDCEB", "#C9E5EE", "#D9E9EF"] }, icon: { data: "snowflake", type: "sf_symbol", color: "#6D9DB8" }, max_lines: 1, text: "lạnh thấy mẹ 🥶", text_color: "#405D70", type: "static_content" } },
                 ]
             },
-            {
-                section: "🎨 Chứng nhận của Locket",
+          {
+                section: "🎨 Decorative by Hoàng Tiến",
                 items: [
-                    { overlay_id: "caption:locket_goldĐHT", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket xác nhận andanh447 ", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:locket_cuti", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket xác nhận bạn cutii", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:locket_xinh", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket xác nhận bạn xjnh gái", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:locket_dep", source: "remote", caption: { background: { colors: ["#258DEB", "#1672D4"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket xác nhận Tiến đẹp chai", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:locket_xinh", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket xác nhận đây là tiến ", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:locket_dangiu", source: "remote", caption: { background: { colors: ["#FF638B", "#F44772"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket xác nhận bạn dangiu", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:gai_dep", source: "remote", caption: { background: { colors: ["#FF91AE", "#F8759B"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Đã xác minh bạn là gái đẹp", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:trai_dep", source: "remote", caption: { background: { colors: ["#4A9FEF", "#267DD7"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Đã xác minh bạn là trai đẹp", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:andanh_447", source: "remote", caption: { background: { colors: ["#4A9FEF", "#267DD7"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Đã xác minh bạn là Hoàng Tiến", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:be_ngoan", source: "remote", caption: { background: { colors: ["#E9B9C5", "#D9A4B3"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Đã xác nhận bạn là bé ngoan", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:tuyen_duong", source: "remote", caption: { background: { colors: ["#D94A77", "#B82D59"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket tuyên dương bạn đã lên gold vip", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:Hoang_Tien", source: "remote", caption: { background: { colors: ["#D94A77", "#B82D59"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket được làm bởi andanh447", text_color: "#FFFFFF", type: "static_content" } },
+                    // --- Caption Tĩnh Cơ Bản ---
+                    { overlay_id: "caption:hoangtien07", source: "remote", caption: { background: { colors: ["#B8E7FF", "#A8F5D0", "#DCCBFF"] }, icon: { data: "tortoise.fill", type: "sf_symbol", color: "#183153" }, max_lines: 1, text: "hoangtien07", text_color: "#183153", type: "static_content" } },
+                    { overlay_id: "caption:andanh447", source: "remote", caption: { background: { colors: ["#B8E7FF", "#A8F5D0", "#DCCBFF"] }, icon: { data: "tortoise.fill", type: "sf_symbol", color: "#183153" }, max_lines: 1, text: "mọi thứ được làm bởi andanh447", text_color: "#183153", type: "static_content" } },
+                    { overlay_id: "caption:cu", source: "remote", caption: { background: { colors: ["#FFD6A5", "#FFF1A8", "#FFC4D6"] }, max_lines: 1, text: "Cu 🐎", text_color: "#633B24", type: "static_content" } },
+                    { overlay_id: "caption:tuat", source: "remote", caption: { background: { colors: ["#2C1A0E", "#5D4037", "#D7A86E"] }, icon: { data: "🐕", type: "emoji" }, max_lines: 1, text: "Tuất", text_color: "#FFFFFFE6", type: "static_content" } },
+                    { overlay_id: "caption:snake_vibes", source: "remote", caption: { background: { colors: ["#2E7D32", "#66BB6A"] }, icon: { data: "🐍", type: "emoji" }, max_lines: 1, text: "Snake Vibes", localized_text: { en: "Snake Vibes", vn: "Chất rắn" }, text_color: "#FFFFFFE6", type: "static_content" } },
+                    { overlay_id: "caption:du_an_ma", source: "remote", caption: { background: { colors: ["#263238", "#455A64"] }, icon: { data: "👻", type: "emoji" }, max_lines: 1, text: "dự án ma", text_color: "#FFFFFFE6", type: "static_content" } },
+                    { overlay_id: "caption:love_vietnam", source: "remote", alt_text: "Tôi yêu Việt Nam", caption: { background: { image: { type: "image", data: "star_sign_background", source: "local" }, colors: ["#DA251D", "#DA251D"] }, icon: { type: "image", data: "https://storage.googleapis.com/locket-public/journal_calendar_assets/holiday_indicators/valentines_indicator%403x.png", source: "url" }, max_lines: 1, text: "Tôi yêu Việt Nam", text_color: "#FFFF00", type: "static_content" } },
+                    { overlay_id: "caption:film_diary", source: "remote", alt_text: "Một ngày rất chill", caption: { background: { image: { type: "image", data: "https://public.locketcamera.com/locket-public/gold_promos/gold_promo_camera_roll.png", source: "url" }, colors: ["#D2B48C", "#8B4513"] }, icon: { type: "image", data: "https://public.locketcamera.com/locket-public/journal_calendar_assets/holiday_indicators/st_patricks_indicator%403x.png", source: "url" }, max_lines: 1, text: "Một ngày rất chill", text_color: "#FFFDD0", type: "static_content" } },
+                    { overlay_id: "caption:strangers", source: "remote", alt_text: "Người lạ", caption: { background: { image: { type: "image", data: "https://public.locketcamera.com/locket-public/gold_promos/gold_promo_views.png", source: "url" }, colors: ["#1C1C1E", "#2C2C2E"] }, icon: { data: "eye.fill", type: "sf_symbol", color: "#0A84FF" }, max_lines: 1, text: "Người lạ", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:genz_flex", source: "remote", alt_text: "Mood: Chill", caption: { background: { image: { type: "image", data: "https://public.locketcamera.com/locket-public/gold_promos/gold_promo_widgets.png", source: "url" }, colors: ["#FF9A9E", "#FECFEF"] }, icon: { data: "camera.fill", type: "sf_symbol", color: "#FF007F" }, max_lines: 1, text: "Mood: Chill 💅", text_color: "#FFFFFF", type: "static_content" } },
+
+                    // --- Caption Dạng Liên Kết Bấm Được (Clickable Links) ---
+                    
+                    // 1. Link Facebook (Màu xanh lam đặc trưng)
+                    { overlay_id: "caption:link_facebook", source: "remote", caption: { background: { colors: ["#1877F2", "#0E5A8A"] }, icon: { data: "link", type: "sf_symbol" }, max_lines: 1, text: "Facebook: Hoàng Tiến", text_color: "#FFFFFF", type: "link", link: "https://www.facebook.com/" } },
+                    
+                    // 2. Link GitHub (Màu đen/xám tối)
+                    { overlay_id: "caption:link_github", source: "remote", caption: { background: { colors: ["#24292e", "#000000"] }, icon: { data: "link", type: "sf_symbol" }, max_lines: 1, text: "GitHub: andanh447", text_color: "#FFFFFF", type: "link", link: "https://github.com/andanh447" } },
+                    
+                    // 3. Link Instagram (Gradient hồng/cam)
+                    { overlay_id: "caption:link_instagram", source: "remote", caption: { background: { colors: ["#E1306C", "#C13584", "#F56040"] }, icon: { data: "link", type: "sf_symbol" }, max_lines: 1, text: "Instagram: @chill", text_color: "#FFFFFF", type: "link", link: "https://www.instagram.com/" } },
+                    
+                    // 4. Link TikTok (Màu đen kết hợp nhấn trắng)
+                    { overlay_id: "caption:link_tiktok", source: "remote", caption: { background: { colors: ["#000000", "#1A1A1A"] }, icon: { data: "play.rectangle.fill", type: "sf_symbol" }, max_lines: 1, text: "TikTok: @duyvinh.09", text_color: "#FFFFFF", type: "link", link: "https://tiktok.com/@duyvinh.09" } },
+
+                    // 5. Link Trang Web / Blog Cá Nhân (Màu xanh ngọc bích)
+                    { overlay_id: "caption:link_website", source: "remote", caption: { background: { colors: ["#059669", "#34D399"] }, icon: { data: "globe", type: "sf_symbol" }, max_lines: 1, text: "Website của Tiến", text_color: "#FFFFFF", type: "link", link: "https://google.com/" } },
+                    
+                    // 6. Link Spotify (Màu xanh lá đặc trưng)
+                    { overlay_id: "caption:link_spotify", source: "remote", caption: { background: { colors: ["#1DB954", "#128A3B"] }, icon: { data: "music.note", type: "sf_symbol" }, max_lines: 1, text: "Nghe list nhạc của Tiến", text_color: "#FFFFFF", type: "link", link: "https://open.spotify.com/" } },
+                    
+                    // 7. Link Ẩn Danh / Bí Ẩn (Màu xám tối / đen)
+                    { overlay_id: "caption:link_secret", source: "remote", caption: { background: { colors: ["#1C1C1E", "#000000"] }, icon: { data: "eye.slash.fill", type: "sf_symbol" }, max_lines: 1, text: "Đừng nhấn vào đây...", text_color: "#FF0000", type: "link", link: "https://locket.dinhduyvinh.tech/" } },
                 ]
             },
-            {
-                section: "🎨 Hacker & Cyberpunk 💻",
-                items: [
-                    { overlay_id: "caption:hacker_matrix", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/3m2YXYL/matrix.gif", source: "url" }, colors: ["#000000", "#000000"] }, icon: { data: "terminal.fill", type: "sf_symbol", color: "#00FF00" }, max_lines: 1, text: "System Overrided", text_color: "#00FF00", type: "static_content" } },
-                    { overlay_id: "caption:cyberpunk_neon", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/6PZ8G2G/cyberpunk.gif", source: "url" }, colors: ["#1A0B2E", "#000000"] }, icon: { data: "cpu", type: "sf_symbol", color: "#FF00E6" }, max_lines: 1, text: "Cyberpunk 2077", text_color: "#00FFFF", type: "static_content" } },
-                    { overlay_id: "caption:error_404", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/YPXKqV5/glitch.gif", source: "url" }, colors: ["#000000", "#000000"] }, icon: { data: "exclamationmark.triangle.fill", type: "sf_symbol", color: "#FF0000" }, max_lines: 1, text: "ERROR 404", text_color: "#FF0000", type: "static_content" } },
-                    { overlay_id: "caption:access_granted", source: "remote", caption: { background: { colors: ["#001100", "#003300"] }, icon: { data: "lock.open.fill", type: "sf_symbol", color: "#00FF00" }, max_lines: 1, text: "ACCESS GRANTED", text_color: "#00FF00", type: "static_content" } },
-                    { overlay_id: "caption:hacked_by_andanh", source: "remote", caption: { background: { colors: ["#000000", "#111111"] }, icon: { data: "ladybug.fill", type: "sf_symbol", color: "#00FF00" }, max_lines: 1, text: "Hacked by andanh447", text_color: "#00FF00", type: "static_content" } },
-                ]
-            },
-            {
-                section: "🎨 Hiệu Ứng Neon & Lấp Lánh ✨",
-                items: [
-                    { overlay_id: "caption:neon_pink", source: "remote", caption: { background: { colors: ["#000000", "#111111"] }, icon: { data: "sparkles", type: "sf_symbol", color: "#FF007F" }, max_lines: 1, text: "Neon Pink", text_color: "#FF007F", type: "static_content" } },
-                    { overlay_id: "caption:neon_blue", source: "remote", caption: { background: { colors: ["#000000", "#111111"] }, icon: { data: "bolt.fill", type: "sf_symbol", color: "#00FFFF" }, max_lines: 1, text: "Neon Blue", text_color: "#00FFFF", type: "static_content" } },
-                    { overlay_id: "caption:glitter_gold", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/bH3XvG3/gold-glitter.gif", source: "url" }, colors: ["#FFD700", "#FFA500"] }, icon: { data: "star.fill", type: "sf_symbol", color: "#FFFFFF" }, max_lines: 1, text: "Lấp lánh sang chảnh", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:glitter_pink", source: "remote", caption: { background: { image: { type: "image", data: "https://i.ibb.co/R2W7vGz/pink-glitter.gif", source: "url" }, colors: ["#FF69B4", "#FF1493"] }, icon: { data: "heart.fill", type: "sf_symbol", color: "#FFFFFF" }, max_lines: 1, text: "Bling Bling 💕", text_color: "#FFFFFF", type: "static_content" } },
-                ]
-            },
-        ])
-    });
-}
 
 $done({ body: JSON.stringify(obj) });
