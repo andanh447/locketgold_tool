@@ -80,13 +80,7 @@
         return;
     }
 
-    // BẢO VỆ TUYỆT ĐỐI VÀ CHUYỂN TIẾP TRỰC TIẾP TOÀN BỘ CLOUDFUNCTIONS VỀ MÁY CHỦ VPS
-    // Kế thừa 100% nguyên bản cơ chế DNS: VPS 163.223.9.98 tự xử lý toàn bộ postMomentV2, generateFilteredImage, tải ảnh kết quả /ai-filters/,
-    // không chạy qua trung gian JS để triệt tiêu vĩnh viễn lỗi mất mạng khi upload ảnh và lỗi không thể áp dụng bộ lọc.
-    if (url.includes("cloudfunctions.net") || /getFriends|getUsers|fetchFriends|getRecipients|recipients|moments|fetchMoments|getMoments|contacts|getMomentViews|recordMomentViews|markMomentAsViewed|postMoment/i.test(url)) {
-        $done({});
-        return;
-    }
+    
 
     // Cấu hình thông báo Chống Scam & Chúc mừng Lên Gold DÀNH RIÊNG CHO SHADOWROCKET
     const CUSTOM_POPUP_CONFIG = {
