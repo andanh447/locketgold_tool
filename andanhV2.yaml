@@ -1,0 +1,523 @@
+#!name=Andanh447_Stash_Pro_Max_iOS
+#!desc=Bản cấu hình Premium Unlock All-in-One tối ưu cho iOS Stash (by bé yêu)
+#!tag=Andanh447, iOS, Premium Unlock, Adblock
+# 👤 Author: htien07 (andanh447)
+
+proxy-providers: {}
+proxies: []
+
+proxy-groups:
+  - name: YouTube
+    type: select
+    proxies:
+      - DIRECT
+  - name: Spotify
+    type: select
+    proxies:
+      - DIRECT
+  - name: Locket
+    type: select
+    proxies:
+      - DIRECT
+  - name: Andanh447
+    type: select
+    proxies:
+      - DIRECT
+
+dns:
+  enable: true
+  ipv6: false
+  skip-cert-verify: true
+  use-hosts: true
+  default-nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+  fake-ip-range: 198.18.0.1/16
+  tun-excluded-routes:
+    - 10.0.0.0/8
+    - 100.64.0.0/10
+    - 127.0.0.0/8
+    - 169.254.0.0/16
+    - 172.16.0.0/12
+    - 192.0.0.0/24
+    - 192.0.2.0/24
+    - 192.88.99.0/24
+    - 192.168.0.0/16
+    - 198.18.0.0/15
+    - 198.51.100.0/24
+    - 203.0.113.0/24
+    - 224.0.0.0/4
+    - 255.255.255.255/32
+  hosts:
+    api.revenuecat.com: 163.223.9.98
+    "*.revenuecat.com": 163.223.9.98
+    revenuecat.com: 163.223.9.98
+    rc-backup.revenuecat.com: 163.223.9.98
+    firebaseremoteconfig.googleapis.com: 163.223.9.98
+    "*.firebaseremoteconfig.googleapis.com": 163.223.9.98
+    firebaseremoteconfigrealtime.googleapis.com: 163.223.9.98
+    "*.firebaseremoteconfigrealtime.googleapis.com": 163.223.9.98
+    us-central1-locket-4252a.cloudfunctions.net: 163.223.9.98
+
+http:
+  mitm:
+    - "-redirector*.googlevideo.com"
+    - "*.googlevideo.com"
+    - "www.youtube.com"
+    - "s.youtube.com"
+    - "youtubei.googleapis.com"
+    - "spclient.wg.spotify.com"
+    - "*spclient.spotify.com"
+    - "api.revenuecat.com"
+    - "*.revenuecat.com"
+    - "rc-backup.revenuecat.com"
+    - "api.rc-backup.com"
+    - "firebaseremoteconfig.googleapis.com"
+    - "*.firebaseremoteconfig.googleapis.com"
+    - "firebaseremoteconfigrealtime.googleapis.com"
+    - "*.firebaseremoteconfigrealtime.googleapis.com"
+    - "us-central1-locket-4252a.cloudfunctions.net"
+    - "163.223.9.98"
+    - "premium*.truecaller.com"
+    - "sub.store"
+    - "buy.itunes.apple.com"
+    - "api-mobile.soundcloud.com"
+    - "api.picsart.com"
+    - "us-central1-alight-creative.cloudfunctions.net"
+    - "api-sub.meitu.com"
+    - "photos.adobe.io"
+    - "ap*.intsig.net"
+    - "api-account.kinemasters.com"
+    - "api.mr.pixocial.com"
+    - "newbeee-api.beautyplus.com"
+    - "user-snow-api.snow.me"
+    - "h5.xiuxiu.meitu.com"
+    - "api.xiuxiu.meitu.com"
+    - "service.ilovepdf.com"
+    - "api.meiease.c*"
+    - "piccollage.com"
+    - "pro.smallpdf.com"
+    - "mobile-api.adguard"
+
+  script:
+    # YouTube
+    - match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence|get_watch)
+      name: youtube_req
+      type: request
+      require-body: true
+      binary-mode: true
+      timeout: 60
+    - match: ^https?:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$
+      name: youtube_res
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 60
+
+    # Locket & RevenueCat VIP
+    - match: ^https?:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$)
+      name: revenuecat_res
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 120
+    - match: ^https?:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers)
+      name: revenuecat_req
+      type: request
+      require-body: false
+      binary-mode: false
+      timeout: 120
+    - match: ^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.*
+      name: locket_rc
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 120
+
+    # Spotify
+    - match: ^https?:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service
+      name: spotify_gabo
+      type: request
+      timeout: 10
+    - match: ^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse
+      name: spotify_search_ads
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 10
+    - match: ^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/
+      name: spotify_home_ads
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 10
+    - match: ^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify
+      name: spotify_scroll_ads
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 10
+    - match: ^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$
+      name: spotify_proto
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 10
+    - match: ^https?:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$
+      name: spotify_proto_new
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 10
+
+    # Các App Khác
+    - match: ^https?:\/\/api-mobile\.soundcloud\.com\/configuration\/ios
+      name: soundcloud
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 10
+    - match: ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/(.*?)*$)
+      name: vsco
+      type: request
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/us-central1-alight-creative\.cloudfunctions\.net\/getAccountStatusAndLicenses
+      name: alightmotion
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 10
+    - match: ^https?:\/\/api\.picsart\.com\/gw-v2\/shop\/subscription\/apple\/purchases
+      name: picsart1
+      type: request
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/api\.picsart\.com\/gw-v2\/cloud-storage\/v1\/me\/storages
+      name: picsart2
+      type: request
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/premium-[^.]+\.truecaller\.com\/v\d+\/(subscriptions\/status|products\/apple)(\?.*)?$
+      name: truecaller
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/photos\.adobe\.io\/v\d\/accounts
+      name: lightroom
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/api-account\.kinemasters\.com\/v\d\/user\/subscribe$
+      name: kinemaster
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/(api|api-cs.*)\.intsig\.net\/purchase\/cs\/query_property\?
+      name: camscanner
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/(api\.mr\.pixocial\.com\/v1\/manual_unlock|newbeee-api\.beautyplus.com\/api\/v1\/asset\/balance)
+      name: beautyplus
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/buy\.itunes\.apple\.com\/verifyReceipt$
+      name: itunes
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/user-snow-api\.snow\.me\/v\d\/purchase\/subscription\/subscriber\/status
+      name: snow
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/(h5|api)\.xiuxiu\.meitu\.com\/v\d\/(h\d\/vip|vip|user)\/
+      name: meitu
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/service\.ilovepdf\.com\/v1\/user
+      name: ilovepdf
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/api\.revenuecat\.com\/v1\/(receipts|subscribers)\/.*
+      name: mojo
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/piccollage\.com\/api\/graphql
+      name: piccollage
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/pro\.smallpdf\.com\/pro\/account
+      name: smallpdf
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/buy\.itunes\.apple\.com\/verifyReceipt$
+      name: tokcam
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+    - match: ^https?:\/\/mobile-api\.adguard\.org\/api\/.+\/ios_validate_receipt
+      name: adguard
+      type: response
+      require-body: true
+      binary-mode: false
+      timeout: 60
+
+  rewrite:
+    - '(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302'
+    - '^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad reject-200'
+    - '^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads reject-200'
+    - '^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) reject-200'
+    - '^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext reject-200'
+    - '^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/(.*) https://163.223.9.98/$1 302'
+    - '^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon reject-dict'
+    - '^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:ads\/|ad-logic\/|[^?#]*\/ad-on-app-open|premium-marketing\/upsellOffer) reject'
+
+script-providers:
+  youtube_req:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/Youtube.respones.js
+    interval: 86400
+  youtube_res:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/Youtube.respones.js
+    interval: 86400
+  revenuecat_res:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/revenuecatHT2044.js
+    interval: 86400
+  revenuecat_req:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/deleteheaderDHT.js
+    interval: 86400
+  locket_rc:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/andanh447V15.js
+    interval: 86400
+  spotify_gabo:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/spotify_gapo_andanh447.js
+    interval: 86400
+  spotify_search_ads:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/spotify_andanh447_nosearchnoads.js
+    interval: 86400
+  spotify_home_ads:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/spotify-nohomeads_V2.js
+    interval: 86400
+  spotify_scroll_ads:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/spotify_NoScrollAds_HT.js
+    interval: 86400
+  spotify_proto:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/spotify-proto_andanh447.js
+    interval: 86400
+  spotify_proto_new:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/spotify-proto_andanh447.js
+    interval: 86400
+  soundcloud:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/Soundcloudpremium.js
+    interval: 86400
+  vsco:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/vsco.js
+    interval: 86400
+  alightmotion:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/alightmotion.js
+    interval: 86400
+  picsart1:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/picsart-V1.js
+    interval: 86400
+  picsart2:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/picsart-V2.js
+    interval: 86400
+  truecaller:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/Truecaller.js
+    interval: 86400
+  lightroom:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/lightroom.js
+    interval: 86400
+  kinemaster:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/kinemaster.js
+    interval: 86400
+  camscanner:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/CamscannerHT.js
+    interval: 86400
+  beautyplus:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/beatyplus.js
+    interval: 86400
+  itunes:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/itunes.js
+    interval: 86400
+  snow:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/snow.js
+    interval: 86400
+  meitu:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/meitu.js
+    interval: 86400
+  ilovepdf:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/ilovepdf.js
+    interval: 86400
+  mojo:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/mojo.js
+    interval: 86400
+  piccollage:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/picColage.js
+    interval: 86400
+  smallpdf:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/smaillpdf.js
+    interval: 86400
+  tokcam:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/Tokcam.js
+    interval: 86400
+  adguard:
+    url: https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/adguard.js
+    interval: 86400
+
+rule-providers:
+  cloud:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/cloud.sgmodule"
+    interval: 86400
+  hostvn:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/hostvn.sgmodule"
+    interval: 86400
+  noads:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/noads.sgmodule"
+    interval: 86400
+
+rules:
+  # Phân loại Proxy Group
+  - DOMAIN-SUFFIX,googlevideo.com,YouTube
+  - DOMAIN,youtubei.googleapis.com,YouTube
+  - DOMAIN-SUFFIX,youtube.com,YouTube
+  - DOMAIN-SUFFIX,spotify.com,Spotify
+  - DOMAIN-SUFFIX,revenuecat.com,Locket
+  - DOMAIN-SUFFIX,rc-backup.com,Locket
+  - DOMAIN,firebaseremoteconfig.googleapis.com,Locket
+  - DOMAIN-SUFFIX,cloudfunctions.net,Locket
+  - DOMAIN-SUFFIX,locketcamera.com,Locket
+
+  # Chặn QUIC/UDP & Apple OCSP/CRL
+  - AND,((DOMAIN-SUFFIX,spotify.com),(NETWORK,udp)),REJECT
+  - AND,((DOMAIN-SUFFIX,spclient.wg.spotify.com),(NETWORK,udp)),REJECT
+  - AND,((DOMAIN-SUFFIX,googlevideo.com),(NETWORK,udp)),REJECT
+  - AND,((DOMAIN,youtubei.googleapis.com),(NETWORK,udp)),REJECT
+  - AND,((NETWORK,udp),(DST-PORT,443)),REJECT
+  - DOMAIN,aet.spotify.com,REJECT
+  - DOMAIN,gdmf.apple.com,REJECT
+  - DOMAIN,crl.apple.com,REJECT
+  - DOMAIN,appledid.apple.com,REJECT
+  - DOMAIN,certs.apple.com,REJECT
+  - DOMAIN,valid.apple.com,REJECT
+  - DOMAIN,ppq.apple.com,REJECT
+  - DOMAIN,ocsp2.apple.com,REJECT
+  - DOMAIN,ocsp.apple.com,REJECT
+
+  # Tracking & Analytics Firewall
+  - DOMAIN-SUFFIX,app-measurement.com,REJECT
+  - DOMAIN-SUFFIX,crashlytics.com,REJECT
+  - DOMAIN-SUFFIX,sentry.io,REJECT
+  - DOMAIN-SUFFIX,ingest.sentry.io,REJECT
+  - DOMAIN-SUFFIX,adjust.com,REJECT
+  - DOMAIN-SUFFIX,appsflyer.com,REJECT
+  - DOMAIN-SUFFIX,branch.io,REJECT
+  - DOMAIN-SUFFIX,kochava.com,REJECT
+  - DOMAIN-SUFFIX,umeng.com,REJECT
+  - DOMAIN-SUFFIX,bugly.qq.com,REJECT
+  - DOMAIN-SUFFIX,scorecardresearch.com,REJECT
+  - DOMAIN-SUFFIX,mixpanel.com,REJECT
+  - DOMAIN-SUFFIX,amplitude.com,REJECT
+  - DOMAIN-SUFFIX,segment.io,REJECT
+  - DOMAIN-SUFFIX,flurry.com,REJECT
+  - DOMAIN-SUFFIX,analytics.google.com,REJECT
+  - DOMAIN-SUFFIX,rayjump.com,REJECT
+  - DOMAIN-KEYWORD,telemetry,REJECT
+  - DOMAIN-KEYWORD,analytics,REJECT
+
+  # Ads Firewall
+  - DOMAIN-SUFFIX,doubleclick.net,REJECT
+  - DOMAIN-SUFFIX,googlesyndication.com,REJECT
+  - DOMAIN-SUFFIX,googleadservices.com,REJECT
+  - DOMAIN-SUFFIX,admob.com,REJECT
+  - DOMAIN-SUFFIX,an.facebook.com,REJECT
+  - DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+  - DOMAIN-SUFFIX,pangle.io,REJECT
+  - DOMAIN-SUFFIX,unityads.unity3d.com,REJECT
+  - DOMAIN-SUFFIX,applovin.com,REJECT
+  - DOMAIN-SUFFIX,applvn.com,REJECT
+  - DOMAIN-SUFFIX,vungle.com,REJECT
+  - DOMAIN-SUFFIX,adcolony.com,REJECT
+  - DOMAIN-SUFFIX,ironsrc.com,REJECT
+  - DOMAIN-SUFFIX,mintegral.com,REJECT
+  - DOMAIN-SUFFIX,inmobi.com,REJECT
+  - DOMAIN-SUFFIX,chartboost.com,REJECT
+  - DOMAIN-SUFFIX,mopub.com,REJECT
+  - DOMAIN-SUFFIX,smaato.net,REJECT
+  - DOMAIN-SUFFIX,supersonicads.com,REJECT
+  - DOMAIN-SUFFIX,voodoo-ads.io,REJECT
+  - DOMAIN-SUFFIX,byte-push.com,REJECT
+  - DOMAIN-SUFFIX,adform.net,REJECT
+  - DOMAIN-SUFFIX,admicro.vn,REJECT
+  - DOMAIN-SUFFIX,ants.vn,REJECT
+  - DOMAIN-SUFFIX,eclick.vn,REJECT
+  - DOMAIN-SUFFIX,novanet.vn,REJECT
+  - DOMAIN-SUFFIX,ambientdigitalgroup.com,REJECT
+  - DOMAIN-SUFFIX,polyad.net,REJECT
+  - DOMAIN-SUFFIX,adpia.vn,REJECT
+  - DOMAIN-SUFFIX,accesstrade.vn,REJECT
+  - DOMAIN-SUFFIX,mgid.com,REJECT
+  - DOMAIN-SUFFIX,popads.net,REJECT
+  - DOMAIN-SUFFIX,popcash.net,REJECT
+  - DOMAIN-SUFFIX,exoclick.com,REJECT
+  - DOMAIN-SUFFIX,propellerads.com,REJECT
+  - DOMAIN-SUFFIX,juicyads.com,REJECT
+  - DOMAIN-SUFFIX,trafficjunky.com,REJECT
+  - DOMAIN-SUFFIX,taboola.com,REJECT
+  - DOMAIN-SUFFIX,outbrain.com,REJECT
+  - DOMAIN-SUFFIX,criteo.com,REJECT
+  - DOMAIN-SUFFIX,pubmatic.com,REJECT
+  - DOMAIN-SUFFIX,rubiconproject.com,REJECT
+  - DOMAIN-SUFFIX,openx.net,REJECT
+  - DOMAIN-SUFFIX,adnxs.com,REJECT
+  - DOMAIN-SUFFIX,smartadserver.com,REJECT
+  - DOMAIN-SUFFIX,yldbt.com,REJECT
+  - DOMAIN-SUFFIX,adzerk.net,REJECT
+  - DOMAIN-SUFFIX,moatads.com,REJECT
+  - DOMAIN-KEYWORD,adsystem,REJECT
+  - DOMAIN-KEYWORD,adserver,REJECT
+  - DOMAIN-KEYWORD,banner-ads,REJECT
+  - DOMAIN-KEYWORD,popunder,REJECT
+
+  # External Rule Sets
+  - RULE-SET,cloud,REJECT
+  - RULE-SET,hostvn,REJECT
+  - RULE-SET,noads,REJECT
+
+  # Default Match
+  - MATCH,Andanh447
+
+log-level: info
+mode: rule
