@@ -164,7 +164,6 @@ Object.assign(obj.entries, {
         sheet_enabled: true,
         open_sheet_immediately: true,
         sheet_filters: [
-            { title: { en: "Photobooth 📸", vi: "Photobooth 📸" }, filter_ids: photoboothIds },
             { title: { en: "Goofy" }, filter_ids: ["okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows"] },
             { title: { en: "Looks" }, filter_ids: ["bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns", "tatted", "mohawk", "braces", "bye_brows"] },
             { title: { en: "Celebrate" }, filter_ids: ["slimed", "princess", "disco_lights", "cash_money", "happy_birthday"] },
@@ -172,7 +171,7 @@ Object.assign(obj.entries, {
             { title: { en: "Costumes" }, filter_ids: ["wedding", "cowboy_cowgirl", "giraffe", "clown"] },
             { title: { en: "Holidays" }, filter_ids: ["easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun", "lucky_face", "sweet_hearts", "elf_cutout", "santa_cutout", "frosty"] }
         ],
-        picker_filters: photoboothIds.concat([
+        picker_filters: [
             "okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows",
             "bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns",
             "tatted", "mohawk", "braces", "slimed", "princess",
@@ -180,90 +179,8 @@ Object.assign(obj.entries, {
             "flower_crown", "love_bug", "wedding", "cowboy_cowgirl", "giraffe",
             "clown", "easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun",
             "lucky_face", "sweet_hearts", "elf_cutout", "santa_cutout", "frosty"
-        ]),
-        remote_filters: photoboothRemoteFilters
+        ]
     }),
-var photoboothIds = [
-    "pb_cortis_4cut", "pb_cortis_v1", "pb_cortis_v2", "pb_denim_ripped_2x2",
-    "pb_ech_xanh", "pb_galaxy", "pb_holo_4cut", "pb_meo_dang_yeu_4cut",
-    "pb_photobooth_hello_kitty", "pb_ripped_paper_4cut", "pb_scrapbook_ripped_4cut",
-    "pb_shinchan_4cut", "pb_single_denim_ripped", "pb_single_film_nostalgia",
-    "pb_single_y2k_silver_holo", "pb_strawberry", "pb_supperman_4cut",
-    "pb_trung_bac_thao", "pb_vien_hello_kitty", "pb_vintage",
-    "photobooth_4cut", "photobooth_cute"
-];
-
-var photoboothNames = {
-    pb_cortis_4cut: "Photobooth Cortis",
-    pb_cortis_v1: "Photobooth Cortis V1",
-    pb_cortis_v2: "Photobooth Cortis V2",
-    pb_denim_ripped_2x2: "Photobooth Denim Ripped 2x2",
-    pb_ech_xanh: "Photobooth Ếch Xanh",
-    pb_galaxy: "Photobooth Galaxy Y2K",
-    pb_holo_4cut: "Photobooth Hologram 4-Cut",
-    pb_meo_dang_yeu_4cut: "Photobooth Mèo Đáng Yêu",
-    pb_photobooth_hello_kitty: "Photobooth Hello Kitty Cute",
-    pb_ripped_paper_4cut: "Photobooth Giấy Xé Ripped",
-    pb_scrapbook_ripped_4cut: "Photobooth Scrapbook Vintage",
-    pb_shinchan_4cut: "Photobooth Shinchan 4-Cut",
-    pb_single_denim_ripped: "Photobooth Denim 1 Ô",
-    pb_single_film_nostalgia: "Photobooth Film Nostalgia",
-    pb_single_y2k_silver_holo: "Photobooth Y2K Silver Holo",
-    pb_strawberry: "Photobooth Dâu Tây Strawberry",
-    pb_supperman_4cut: "Photobooth Superman 4-Cut",
-    pb_trung_bac_thao: "Photobooth Trứng Bắc Thảo",
-    pb_vien_hello_kitty: "Photobooth Viền Hello Kitty",
-    pb_vintage: "Photobooth Vintage Classic",
-    photobooth_4cut: "Photobooth 4-Cut Classic",
-    photobooth_cute: "Photobooth Pastel Cute"
-};
-
-var photoboothRemoteFilters = photoboothIds.map(function(id) {
-    var imgUrl = "https://filter.phong200614.workers.dev/assets/frames/" + id + ".png";
-    return {
-        uid: id,
-        id: id,
-        name: photoboothNames[id] || id,
-        category: "Photobooth 📸",
-        prompt: id,
-        style: "cutout",
-        type: "normal",
-        filterType: "normal",
-        overlay: true,
-        imageUrl: imgUrl,
-        iconUrl: imgUrl,
-        overlayImageUrl: imgUrl,
-        overlayImageURL: imgUrl,
-        tintColor: "#1D4ED8",
-        colors: ["#1D4ED8", "#93C5FD"],
-        captureButtonColors: ["#1D4ED8", "#93C5FD"],
-        icon: {
-            url: imgUrl,
-            iconUrl: imgUrl,
-            remoteImage: imgUrl,
-            sfSymbol: "square.grid.2x2",
-            symbol: "square.grid.2x2",
-            emoji: "📸"
-        },
-        outputUrl: null,
-        productUrl: null,
-        textColor: "#FFFFFF",
-        referenceImages: [],
-        requires_gold: false,
-        requiresGold: false,
-        is_gold: false,
-        isGold: false,
-        unlocked: true,
-        is_unlocked: true,
-        isUnlocked: true,
-        free: true,
-        allowsTryFilter: true,
-        allows_try_filter: true,
-        tryButtonEnabled: true,
-        try_button_enabled: true
-    };
-});
-
     camera_roll_preview_enabled: "true",
     camera_roll_video_enabled: "true",
     camera_roll_video_upload_enabled: "true",
@@ -892,6 +809,12 @@ var photoboothRemoteFilters = photoboothIds.map(function(id) {
                     { overlay_id: "caption:locket_cutiV42", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "10 điểm đéo nhưng", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:locket_cutiV43", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "bé đáng iu hăm", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:locket_cutiV44", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "đẹp k bàn cãi", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_cutiV45", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "thương bé hăm ", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_cutiV46", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "xõa đeeeeeeeee", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_cutiV47", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "bé đẹp hăm", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_cutiV48", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "caption do andanh447 làm ", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_cutiV49", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "view đẹp vãi ò", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_cutiV50", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "còn thời còn vui hehe", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:locket_xinhV23", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket vợ iu nghìn tỷ", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:locket_xinhV22", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "chị iu miu babie", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:locket_xinhV23", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "đây là bé đáng iu", text_color: "#FFFFFF", type: "static_content" } },
@@ -903,6 +826,16 @@ var photoboothRemoteFilters = photoboothIds.map(function(id) {
                     { overlay_id: "caption:locket_xinhV29", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "view này đẹp k mấy vợ", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:locket_xinhV30", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "người đẹp nhất nè", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:locket_xinh", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "ai được tôi chụp là đẹp ", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_xinhV51", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "rep chuỗi locket và tik đi ", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_xinhV52", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "chuỗi đê ", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_xinhV53", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "rep chuỗi đê ", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_xinhV54", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "chuỗi đê mấy vợ ", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_xinhV55", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "xem cap xin 5tr ", text_color: "#FFFFFF", type: "static_content" } },                    
+                    { overlay_id: "caption:locket_xinhV56", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "bá khí ăn tiền rep chuỗi", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_xinhV57", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "BỘ MÀY MÀY ĐÓI LẮM HẢ", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_xinhV58", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "ai lấy code xin tao chưa", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_xinhV59", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "một tay đưa tiền tay code ", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:locket_xinhV60", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "mày bán tao xóa ", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:locket_dep", source: "remote", caption: { background: { colors: ["#258DEB", "#1672D4"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket xác nhận Tiến đẹp chai", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:locket_V1", source: "remote", caption: { background: { colors: ["#258DEB", "#1672D4"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Thở thôi là đạt chỉ tiêu rồi", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:locket_V2", source: "remote", caption: { background: { colors: ["#258DEB", "#1672D4"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "năng lượng còn 1%", text_color: "#FFFFFF", type: "static_content" } },
