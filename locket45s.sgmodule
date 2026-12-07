@@ -3,7 +3,7 @@
 #!author= Đinh Hoàng Tiến
 #!category=Locket vip pro
 #!system=iOS
-#!update-url=http://163.223.9.98:8080/locketmphong.sgmodule
+#!update-url=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/locket45s.sgmodule
 
 [General]
 skip-cert-verify = true
