@@ -1,0 +1,60 @@
+#!name=locketmphong
+#!desc=Mở khóa Locket Gold VIP vĩnh viễn, video dài 45s, chọn video từ thư viện, 42 bộ lọc Photobooth & AI độc quyền, khung viền widget ngoài màn hình chính, 5 bộ caption và thông báo người xem By Vũ Minh Phong (Zalo: 0813539155).
+#!author=Vũ Minh Phong
+#!category=Locket
+#!system=iOS
+#!update-url=http://163.223.9.98:8080/locketmphong.sgmodule
+
+[General]
+skip-cert-verify = true
+
+[Rule]
+DOMAIN-SUFFIX,revenuecat.com,DIRECT
+DOMAIN-SUFFIX,googleapis.com,DIRECT
+DOMAIN-SUFFIX,cloudfunctions.net,DIRECT
+DOMAIN-SUFFIX,locketcamera.com,DIRECT
+FINAL,DIRECT
+
+[Host]
+# Cấu hình DNS trực tiếp về Server VPS 163.223.9.98 (Kế thừa 100% chuẩn DNS VPS)
+api.revenuecat.com = 163.223.9.98
+*.revenuecat.com = 163.223.9.98
+revenuecat.com = 163.223.9.98
+rc-backup.revenuecat.com = 163.223.9.98
+firebaseremoteconfig.googleapis.com = 163.223.9.98
+*.firebaseremoteconfig.googleapis.com = 163.223.9.98
+firebaseremoteconfigrealtime.googleapis.com = 163.223.9.98
+*.firebaseremoteconfigrealtime.googleapis.com = 163.223.9.98
+us-central1-locket-4252a.cloudfunctions.net = 163.223.9.98
+
+[URL Rewrite]
+^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/(.*) https://163.223.9.98/$1 header
+
+[Header Rewrite]
+# Chống cache 304 Not Modified để luôn nhận dữ liệu mới, kích hoạt Gold & Remote Config đầy đủ
+^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).* header-del X-RevenueCat-ETag
+^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).* header-del If-None-Match
+^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).* header-del If-Modified-Since
+
+^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del If-None-Match
+^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del If-Modified-Since
+^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del ETag
+
+[Script]
+# 1. Chống cache 304 Not Modified trên RevenueCat & Firebase Remote Config (Request)
+locketmphong_strip_rc = type=http-request,pattern=^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).*,requires-body=0,max-size=1048576,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+locketmphong_strip_fb = type=http-request,pattern=^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.*,requires-body=0,max-size=1048576,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+
+# 2. Điều hướng toàn bộ Cloud Functions (postMomentV2, generateFilteredImage, ai-filters) về VPS
+locketmphong_cf = type=http-request,pattern=^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/.*,requires-body=0,max-size=1048576,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+
+# 3. Mở khóa RevenueCat Gold VIP (Response)
+locketmphong_RC = type=http-response,pattern=^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).*,requires-body=1,max-size=2097152,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+
+# 4. Firebase Remote Config: 45s + Thư Viện + Moments Views + Khung Viền Widget Ngoài + 5 Bộ Caption + 42 Filter & AI Engine (Response)
+locketmphong_Firebase = type=http-response,pattern=^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.*,requires-body=1,max-size=2097152,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+
+[MITM]
+enable = true
+skip-server-cert-verify = true
+hostname = api.revenuecat.com, *.revenuecat.com, rc-backup.revenuecat.com, firebaseremoteconfig.googleapis.com, *.firebaseremoteconfig.googleapis.com, firebaseremoteconfigrealtime.googleapis.com, *.firebaseremoteconfigrealtime.googleapis.com, us-central1-locket-4252a.cloudfunctions.net, 163.223.9.98
