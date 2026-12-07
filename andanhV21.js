@@ -1,5 +1,5 @@
 // =========================================================================
-// locketmphong.js - Bộ script toàn diện Locket Gold VIP & AI Filter Engine
+// locketandanh447.js - Bộ script toàn diện Locket Gold VIP & AI Filter Engine
 // Tác giả: andanh447
 // Phiên bản: 9.2 (Đồng bộ 100% DNS VPS: Fix upload ảnh mất mạng, Fix tải ảnh Photobooth & AI, 42 Filters & Frames, Video 45s, 5 bộ Caption)
 // Hỗ trợ: Shadowrocket / Surge / Loon / Quantumult X
@@ -78,19 +78,10 @@
             });
         }
         return;
-    }
-
-    // BẢO VỆ TUYỆT ĐỐI VÀ CHUYỂN TIẾP TRỰC TIẾP TOÀN BỘ CLOUDFUNCTIONS VỀ MÁY CHỦ VPS
-    // Kế thừa 100% nguyên bản cơ chế DNS: VPS 163.223.9.98 tự xử lý toàn bộ postMomentV2, generateFilteredImage, tải ảnh kết quả /ai-filters/,
-    // không chạy qua trung gian JS để triệt tiêu vĩnh viễn lỗi mất mạng khi upload ảnh và lỗi không thể áp dụng bộ lọc.
-    if (url.includes("cloudfunctions.net") || /getFriends|getUsers|fetchFriends|getRecipients|recipients|moments|fetchMoments|getMoments|contacts|getMomentViews|recordMomentViews|markMomentAsViewed|postMoment/i.test(url)) {
-        $done({});
-        return;
-    }
-
+  
     // Cấu hình thông báo Chống Scam & Chúc mừng Lên Gold DÀNH RIÊNG CHO SHADOWROCKET
     const CUSTOM_POPUP_CONFIG = {
-        "tag": "LOCKET GOLD VIP",
+        "tag": "LOCKET GOLD ĐHT",
         "tag_gradient": true,
         "tag_style": "gold_gradient",
         "title": "Đã lên Gold rồi nhé! ✨",
@@ -230,7 +221,7 @@
                     $persistentStore.write(appUid, "shadow_locket_uid");
                 }
 
-                const purchaseDate = "2024-01-01T00:00:00Z";
+                const purchaseDate = "2044-04-04T00:00:00Z";
                 const expiresDate = "2099-12-31T23:59:59Z";
                 const nowIso = new Date().toISOString();
                 const nowMs = Date.now();
