@@ -1,39 +1,60 @@
-#!name=Locket_Gold
-#!desc=Mở khóa Locket Gold (Anti-Cache 304) & Tính năng 45s
-#!author=VIP
-#!system=ios
+#!name=locketandanh447
+#!desc=Mở khóa Locket Gold VIP vĩnh viễn, video dài 45s, chọn video từ thư viện, 42 bộ lọc Photobooth & AI độc quyền, khung viền widget ngoài màn hình chính, 5 bộ caption và thông báo người xem By Vũ Minh Phong (Zalo: 0813539155).
+#!author= Đinh Hoàng Tiến
+#!category=Locket vip pro
+#!system=iOS
+#!update-url=http://163.223.9.98:8080/locketmphong.sgmodule
+
+[General]
+skip-cert-verify = true
 
 [Rule]
-# Chặn QUIC/UDP để ép 100% lưu lượng Firebase & RevenueCat đi qua TCP HTTPS MITM
-AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP)),REJECT
-AND,((DOMAIN,api.revenuecat.com),(PROTOCOL,UDP)),REJECT
-DOMAIN-SUFFIX,sentry.io,REJECT
-DOMAIN-SUFFIX,ingest.sentry.io,REJECT
+DOMAIN-SUFFIX,revenuecat.com,DIRECT
+DOMAIN-SUFFIX,googleapis.com,DIRECT
+DOMAIN-SUFFIX,cloudfunctions.net,DIRECT
+DOMAIN-SUFFIX,locketcamera.com,DIRECT
+FINAL,DIRECT
+
+[Host]
+# Cấu hình DNS trực tiếp về Server VPS 163.223.9.98 (Kế thừa 100% chuẩn DNS VPS)
+api.revenuecat.com = 163.223.9.98
+*.revenuecat.com = 163.223.9.98
+revenuecat.com = 163.223.9.98
+rc-backup.revenuecat.com = 163.223.9.98
+firebaseremoteconfig.googleapis.com = 163.223.9.98
+*.firebaseremoteconfig.googleapis.com = 163.223.9.98
+firebaseremoteconfigrealtime.googleapis.com = 163.223.9.98
+*.firebaseremoteconfigrealtime.googleapis.com = 163.223.9.98
+us-central1-locket-4252a.cloudfunctions.net = 163.223.9.98
+
+[URL Rewrite]
+^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/(.*) https://163.223.9.98/$1 header
 
 [Header Rewrite]
-# 1. Xóa Cache / ETag trên RevenueCat
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del x-revenuecat-etag
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del X-RevenueCat-ETag
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del if-none-match
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del If-None-Match
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del if-modified-since
-^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$) header-del If-Modified-Since
+# Chống cache 304 Not Modified để luôn nhận dữ liệu mới, kích hoạt Gold & Remote Config đầy đủ
+^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).* header-del X-RevenueCat-ETag
+^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).* header-del If-None-Match
+^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).* header-del If-Modified-Since
 
-# 2. Xóa Cache / ETag trên Firebase Remote Config (Ép Google luôn trả về HTTP 200)
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+ header-del if-none-match
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+ header-del If-None-Match
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+ header-del if-modified-since
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+ header-del If-Modified-Since
-^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+ header-del x-goog-if-none-match
+^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del If-None-Match
+^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del If-Modified-Since
+^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.* header-del ETag
 
 [Script]
-# Locket Gold - Chống kẹt Cache 304 trên cả RevenueCat và Firebase
-deleteHeader_RC = type=http-request,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/deleteheaderDHT.js,timeout=60
-deleteHeader_Firebase = type=http-request,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/deleteheaderDHT.js,timeout=60
+# 1. Chống cache 304 Not Modified trên RevenueCat & Firebase Remote Config (Request)
+lockethtien_strip_rc = type=http-request,pattern=^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).*,requires-body=0,max-size=1048576,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+lockethtien_strip_fb = type=http-request,pattern=^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.*,requires-body=0,max-size=1048576,script-path=http://163.223.9.98:8080/locketmphong_v95.js
 
-# Locket Gold - Kích hoạt quyền thuê bao & tính năng 45s
-revenuecat = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/revenuecatV1DHT.js,requires-body=true,max-size=-1,timeout=60
-locket_rc = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/locketfirebaseconfig45s.js,requires-body=true,max-size=-1,timeout=60
+# 2. Điều hướng toàn bộ Cloud Functions (postMomentV2, generateFilteredImage, ai-filters) về VPS
+lockethtien_cf = type=http-request,pattern=^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/.*,requires-body=0,max-size=1048576,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+
+# 3. Mở khóa RevenueCat Gold VIP (Response)
+lockethtien_RC = type=http-response,pattern=^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).*,requires-body=1,max-size=2097152,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+
+# 4. Firebase Remote Config: 45s + Thư Viện + Moments Views + Khung Viền Widget Ngoài + 5 Bộ Caption + 42 Filter & AI Engine (Response)
+lockethtien_Firebase = type=http-response,pattern=^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.*,requires-body=1,max-size=2097152,script-path=http://163.223.9.98:8080/locketmphong_v95.js
 
 [MITM]
-hostname = %APPEND%, api.revenuecat.com, firebaseremoteconfig.googleapis.com
+enable = true
+skip-server-cert-verify = true
+hostname = api.revenuecat.com, *.revenuecat.com, rc-backup.revenuecat.com, firebaseremoteconfig.googleapis.com, *.firebaseremoteconfig.googleapis.com, firebaseremoteconfigrealtime.googleapis.com, *.firebaseremoteconfigrealtime.googleapis.com, us-central1-locket-4252a.cloudfunctions.net, 163.223.9.98
