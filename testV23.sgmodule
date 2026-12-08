@@ -1,9 +1,8 @@
-#!name=locketmphong
+#!name=locketandanh447
 #!desc=Mở khóa Locket Gold VIP vĩnh viễn, video dài 45s, chọn video từ thư viện, 42 bộ lọc Photobooth & AI độc quyền, khung viền widget ngoài màn hình chính, 5 bộ caption và thông báo người xem By Vũ Minh Phong (Zalo: 0813539155).
-#!author=Vũ Minh Phong
+#!author=Đinh Hoàng Tiến
 #!category=Locket
 #!system=iOS
-#!update-url=http://163.223.9.98:8080/locketmphong.sgmodule
 
 [General]
 skip-cert-verify = true
@@ -42,17 +41,17 @@ us-central1-locket-4252a.cloudfunctions.net = 163.223.9.98
 
 [Script]
 # 1. Chống cache 304 Not Modified trên RevenueCat & Firebase Remote Config (Request)
-locketmphong_strip_rc = type=http-request,pattern=^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).*,requires-body=0,max-size=1048576,script-path=http://163.223.9.98:8080/locketmphong_v95.js
-locketmphong_strip_fb = type=http-request,pattern=^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.*,requires-body=0,max-size=1048576,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+locketandanh447_strip_rc = type=http-request,pattern=^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).*,requires-body=0,max-size=1048576,script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/andanhV22.js
+locketandanh447_strip_fb = type=http-request,pattern=^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.*,requires-body=0,max-size=1048576,script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/andanhV22.js
 
 # 2. Điều hướng toàn bộ Cloud Functions (postMomentV2, generateFilteredImage, ai-filters) về VPS
-locketmphong_cf = type=http-request,pattern=^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/.*,requires-body=0,max-size=1048576,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+locketandanh447_cf = type=http-request,pattern=^https?:\/\/us-central1-locket-4252a\.cloudfunctions\.net\/.*,requires-body=0,max-size=1048576,script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/andanhV22.js
 
 # 3. Mở khóa RevenueCat Gold VIP (Response)
-locketmphong_RC = type=http-response,pattern=^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).*,requires-body=1,max-size=2097152,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+locketandanh447_RC = type=http-response,pattern=^https?:\/\/(api|rc-backup)\.revenuecat\.com\/v1\/(subscribers|receipts).*,requires-body=1,max-size=2097152,script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/andanhV22.js
 
 # 4. Firebase Remote Config: 45s + Thư Viện + Moments Views + Khung Viền Widget Ngoài + 5 Bộ Caption + 42 Filter & AI Engine (Response)
-locketmphong_Firebase = type=http-response,pattern=^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.*,requires-body=1,max-size=2097152,script-path=http://163.223.9.98:8080/locketmphong_v95.js
+locketandanh447_Firebase = type=http-response,pattern=^https?:\/\/.*firebaseremoteconfig.*\.googleapis\.com\/.*,requires-body=1,max-size=2097152,script-path=https://raw.githubusercontent.com/andanh447/locketgold_tool/refs/heads/main/andanhV22.js
 
 [MITM]
 enable = true
