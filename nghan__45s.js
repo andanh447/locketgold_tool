@@ -350,7 +350,7 @@ Object.assign(obj.entries, {
         widget_frame_event: JSON.stringify({
             uid: "blank",
             // url: "https://i.ibb.co/vC8b93Ld/ig.png",
-            url: "https://i.ibb.co/N2nGdwfS/Gemini-Generated-Image-unb23gunb23gunb2.png",
+            url: "https://i.ibb.co/xKcDWKfz/hellokitty-1-1.png",
             // url: "https://i.ibb.co/RTm5P1n9/kitty-1.png",
             use_local_time_zone: true,
             placement: "below",
