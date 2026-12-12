@@ -4,7 +4,7 @@
 #!author= NGỌC TÍNH
 #!howtouse=Shadowrocket  NGỌC TÍNH
 
-[Rule]
+
 [Rule]
 AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
 DOMAIN,aet.spotify.com,REJECT
